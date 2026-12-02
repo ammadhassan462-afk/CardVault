@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/popup_view_3d"
+        android:title="@string/menu_view_3d" />
+
+    <item
+        android:id="@+id/popup_copy_id"
+        android:title="@string/menu_copy_identifier" />
+
+    <item
+        android:id="@+id/popup_share_card"
+        android:title="@string/menu_share_card" />
+
+    <item
+        android:id="@+id/popup_toggle_favorite"
+        android:title="@string/menu_toggle_favorite" />
+
+    <item
+        android:id="@+id/popup_edit_card"
+        android:title="@string/menu_edit_card" />
+
+    <item
+        android:id="@+id/popup_delete_card"
+        android:title="@string/menu_delete_card" />
+
+</menu>

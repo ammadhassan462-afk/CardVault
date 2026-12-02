@@ -6,12 +6,14 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -24,6 +26,8 @@ import java.util.List;
  * My Cards screen: Search, filter by category, and browse all cards.
  */
 public class MyCardsActivity extends AppCompatActivity {
+
+    public static final String EXTRA_INITIAL_CATEGORY = "extra_initial_category";
 
     private EditText etSearch;
     private LinearLayout layoutCategoryChips;
@@ -50,17 +54,29 @@ public class MyCardsActivity extends AppCompatActivity {
         Button btnHeaderAdd = findViewById(R.id.btnHeaderAddCard);
         Button btnEmptyAdd = findViewById(R.id.btnEmptyAddCard);
 
+        // Optional initial category passed from Categories tab ListView
+        String initialCategory = getIntent().getStringExtra(EXTRA_INITIAL_CATEGORY);
+        if (initialCategory != null && !initialCategory.trim().isEmpty()) {
+            selectedCategory = initialCategory.trim();
+        }
+
         // RecyclerView setup
         rvCards.setLayoutManager(new LinearLayoutManager(this));
-        cardAdapter = new CardAdapter(this, new CardAdapter.OnCardClickListener() {
-            @Override
-            public void onCardClick(Card card) {
-                Intent intent = new Intent(MyCardsActivity.this, CardDetailsActivity.class);
-                intent.putExtra(CardDetailsActivity.EXTRA_CARD_ID, card.getId());
-                startActivity(intent);
-            }
-        });
+        cardAdapter = new CardAdapter(this,
+                new CardAdapter.OnCardClickListener() {
+                    @Override
+                    public void onCardClick(Card card) {
+                        CardActionHelper.openCardDetails(MyCardsActivity.this, card);
+                    }
+                },
+                new CardActionHelper.OnDataChangedListener() {
+                    @Override
+                    public void onDataChanged() {
+                        filterAndDisplayCards();
+                    }
+                });
         rvCards.setAdapter(cardAdapter);
+        registerForContextMenu(rvCards);
 
         // Setup Categories Filter
         setupCategoryChips();
@@ -99,6 +115,23 @@ public class MyCardsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         filterAndDisplayCards();
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        if (cardAdapter != null) {
+            Card selectedCard = cardAdapter.getContextMenuCard();
+            if (CardActionHelper.handleContextMenuSelection(this, item, selectedCard,
+                    new CardActionHelper.OnDataChangedListener() {
+                        @Override
+                        public void onDataChanged() {
+                            filterAndDisplayCards();
+                        }
+                    })) {
+                return true;
+            }
+        }
+        return super.onContextItemSelected(item);
     }
 
     private void setupCategoryChips() {

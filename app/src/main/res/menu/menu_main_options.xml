@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_options_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/menu_search"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_options_add"
+        android:icon="@drawable/ic_add"
+        android:title="@string/menu_add_card"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_options_sort"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/menu_sort_by"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/action_sort_recent"
+                android:title="@string/menu_sort_recent" />
+            <item
+                android:id="@+id/action_sort_name"
+                android:title="@string/menu_sort_name" />
+            <item
+                android:id="@+id/action_sort_category"
+                android:title="@string/menu_sort_category" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_options_restore_samples"
+        android:title="@string/menu_restore_samples"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_options_about"
+        android:icon="@drawable/ic_info"
+        android:title="@string/menu_about"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_options_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/action_logout"
+        app:showAsAction="never" />
+
+</menu>

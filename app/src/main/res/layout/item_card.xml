@@ -43,17 +43,34 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- Card Name -->
-            <TextView
-                android:id="@+id/tvCardName"
-                android:layout_width="wrap_content"
+            <!-- Card Name + Favorite Star Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Card Name"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:maxLines="1"
-                android:ellipsize="end" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvCardName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Card Name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <ImageView
+                    android:id="@+id/ivFavoriteStar"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="6dp"
+                    android:src="@drawable/ic_star_filled"
+                    android:visibility="gone"
+                    android:contentDescription="@string/tab_favorites" />
+            </LinearLayout>
 
             <!-- Row: Category Badge & Expiry Date -->
             <LinearLayout
@@ -101,6 +118,17 @@
                 android:ellipsize="end" />
 
         </LinearLayout>
+
+        <!-- Popup Menu Trigger (3-dot overflow button) -->
+        <ImageButton
+            android:id="@+id/btnCardMore"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_more_vert"
+            android:contentDescription="@string/card_more_options"
+            android:padding="6dp" />
 
     </LinearLayout>
 

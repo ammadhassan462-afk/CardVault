@@ -58,4 +58,16 @@ public class CardTest {
         assertEquals("", card.getExpiryDate());
         assertEquals("", card.getNotes());
     }
+
+    @Test
+    public void testFavoriteFlagAndCategorySummary() {
+        Card card = new Card("Metro Express", "Transit Pass", "METRO-8820", "06/27", "Bus pass", null);
+        assertFalse(card.isFavorite());
+        card.setFavorite(true);
+        assertTrue(card.isFavorite());
+
+        CategorySummary summary = new CategorySummary("Student ID", 3);
+        assertEquals("Student ID", summary.getCategoryName());
+        assertEquals(3, summary.getCardCount());
+    }
 }

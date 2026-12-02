@@ -138,4 +138,48 @@
         <item>Loyalty Card</item>
         <item>Other</item>
     </string-array>
+
+    <!-- Assignment 3: Tabs, Navigation Drawer, and Menus -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_categories">Categories</string>
+
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
+    <string name="drawer_dashboard">Dashboard</string>
+    <string name="drawer_favorites">Favorite Cards</string>
+    <string name="drawer_categories">Categories</string>
+    <string name="drawer_all_cards">All Cards</string>
+    <string name="drawer_add_card">Add New Card</string>
+    <string name="drawer_settings">Settings</string>
+    <string name="drawer_logout">Sign Out</string>
+
+    <string name="menu_search">Search Cards</string>
+    <string name="menu_add_card">Add Card</string>
+    <string name="menu_sort_by">Sort By</string>
+    <string name="menu_sort_recent">Most Recent</string>
+    <string name="menu_sort_name">Name (A–Z)</string>
+    <string name="menu_sort_category">Category</string>
+    <string name="menu_restore_samples">Restore Sample Cards</string>
+    <string name="menu_about">About CardVault</string>
+
+    <string name="menu_view_details">View Details</string>
+    <string name="menu_view_3d">View 3D Card</string>
+    <string name="menu_edit_card">Edit Card</string>
+    <string name="menu_toggle_favorite">Toggle Favorite</string>
+    <string name="menu_add_favorite">Add to Favorites</string>
+    <string name="menu_remove_favorite">Remove from Favorites</string>
+    <string name="menu_copy_identifier">Copy Identifier</string>
+    <string name="menu_share_card">Share Card Info</string>
+    <string name="menu_delete_card">Delete Card</string>
+    <string name="card_more_options">Card options</string>
+
+    <string name="empty_favorites_title">No Favorite Cards Yet</string>
+    <string name="empty_favorites_subtitle">Long-press a card or tap its 3-dot menu to pin your most used cards here.</string>
+    <string name="categories_header_subtitle">Tap any category to browse its saved cards</string>
+    <string name="added_to_favorites">Added to Favorites</string>
+    <string name="removed_from_favorites">Removed from Favorites</string>
+    <string name="samples_restored_msg">Sample cards restored to SQLite vault.</string>
+    <string name="samples_already_exist_msg">Vault already contains cards.</string>
+    <string name="about_dialog_message">CardVault v2.0 (Assignment 3)\n\nBuilt with Java + XML featuring SQLite data integration, custom RecyclerView &amp; ListView adapters, Options/Context/Popup menus, Tab Navigation, and Navigation Drawer.</string>
 </resources>

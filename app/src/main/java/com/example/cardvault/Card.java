@@ -18,14 +18,21 @@ public class Card implements Serializable {
     private String imagePath;
     private long createdAt;
     private long updatedAt;
+    private boolean favorite;
 
     public Card() {
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = System.currentTimeMillis();
+        this.favorite = false;
     }
 
     public Card(long id, String name, String category, String identifier, String expiryDate,
                 String notes, String imagePath, long createdAt, long updatedAt) {
+        this(id, name, category, identifier, expiryDate, notes, imagePath, createdAt, updatedAt, false);
+    }
+
+    public Card(long id, String name, String category, String identifier, String expiryDate,
+                String notes, String imagePath, long createdAt, long updatedAt, boolean favorite) {
         this.id = id;
         this.name = name;
         this.category = category;
@@ -35,6 +42,7 @@ public class Card implements Serializable {
         this.imagePath = imagePath;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.favorite = favorite;
     }
 
     public Card(String name, String category, String identifier, String expiryDate,
@@ -121,6 +129,14 @@ public class Card implements Serializable {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
     }
 
     /**
